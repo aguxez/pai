@@ -1,0 +1,72 @@
+[package]
+name = "pai"
+version = "1.0.0"
+edition = "2021"
+authors = ["Miguel Diaz"]
+description = "Personal AI Exercise Analyzer - Rust Edition"
+license = "MIT"
+
+[dependencies]
+# === CLI ===
+clap = { version = "4.5", features = ["derive", "cargo"] }
+
+# === Data Serialization ===
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+csv = "1.3"
+
+# === Mathematics ===
+nalgebra = "0.33"
+num-traits = "0.2"
+ndarray = "0.16"
+
+# === Error Handling ===
+anyhow = "1.0"
+thiserror = "1.0"
+
+# === Logging ===
+env_logger = "0.11"
+log = "0.4"
+
+# === Image Processing ===
+image = { version = "0.25", features = ["png", "jpeg"] }
+
+# === System (for exit workaround) ===
+libc = "0.2"
+
+# === Statistics ===
+statrs = "0.17"
+
+# === Parallel Processing ===
+rayon = "1.10"
+
+# === Progress Bars ===
+indicatif = "0.17"
+
+# === Pose Detection & Computer Vision ===
+# ONNX Runtime for pose detection - enabled for Phase 4 real ML integration
+ort = { version = "2.0.0-rc.10", features = ["load-dynamic", "download-binaries"] }
+imageproc = "0.25"  # For image processing
+
+# === Video (alternative if usls video insufficient) ===
+opencv = { version = "0.91", features = ["videoio", "imgproc", "highgui"], optional = true }
+# === Alternative video libraries ===
+ffmpeg-next = { version = "7.0", optional = true }  # Lighter alternative to OpenCV
+
+[dev-dependencies]
+# === Testing ===
+approx = "0.5"
+tempfile = "3.10"
+proptest = "1.4"
+
+[features]
+default = []
+opencv-backend = ["opencv"] # Real video processing with OpenCV
+ffmpeg-backend = ["ffmpeg-next"] # Alternative real video processing with FFmpeg
+onnx-gpu = ["ort/cuda"]  # GPU acceleration for ONNX Runtime
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true  # Remove debug symbols for smaller binary
